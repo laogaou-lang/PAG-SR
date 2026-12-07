@@ -90,11 +90,28 @@ python .\train_pagsr.py `
 
 ## Evaluation
 
-Evaluate the trained model on the `test/` split using the `best.pth` checkpoint from training.
+Run the commands from the repository root in PowerShell. For each experiment, replace `path/to/your/dataset` with the corresponding dataset root.
+
+### 3× Same-Source Reconstruction (90 m to 30 m)
 
 ```powershell
 python .\test_pagsr.py `
-  --model_path "results/pagsr_prpf_x4/best.pth" `
+  --model_path "best_x3.pth" `
+  --data_root "path/to/your/dataset" `
+  --split test `
+  --batch_size 8 `
+  --num_workers 0 `
+  --device cuda `
+  --pixel_size_x 30 `
+  --pixel_size_y 30 `
+  --z_factor 1.0
+```
+
+### 4× Cross-Source Reconstruction (32 m to 8 m)
+
+```powershell
+python .\test_pagsr.py `
+  --model_path "best_x4.pth" `
   --data_root "path/to/your/dataset" `
   --split test `
   --batch_size 8 `
