@@ -2,15 +2,15 @@
 
 PyTorch implementation of **PAG-SR**, a prior-aware guided super-resolution method for digital elevation models (DEMs). PAG-SR progressively fuses a spatially continuous elevation residual prior derived from SRTM DEM and ICESat-2/ATL08 elevations with EDSR backbone features to reconstruct high-resolution terrain and fill gaps in the HMA 8-m DEM across the Qilian Mountains.
 
-```
 ## Repository Structure
 
 ```text
 PAG-SR/
+├── datasets/            # Data preprocessing utilities
 ├── PAGSR_PRPF_model.py  # PAG-SR architecture and progressive residual prior fusion
-├── train_pagsr.py       # PAG-SR model training
-├── test_pagsr.py        # PAG-SR model testing
-└── README.md            # Project overview
+├── README.md            # Installation, data preparation, and usage
+├── test_pagsr.py        # Model testing and evaluation
+└── train_pagsr.py       # Model training
 ```
 
 ## Environment
