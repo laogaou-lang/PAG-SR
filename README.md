@@ -28,8 +28,8 @@ PAG-SR/
 ```bash
 conda create -n pagsr python=3.10
 conda activate pagsr
-python -m pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install numpy rasterio scikit-image matplotlib tqdm
+pip install torch torchvision torchaudio
+pip install numpy rasterio scikit-image matplotlib tqdm
 ```
 
 ## Data Preparation
