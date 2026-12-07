@@ -65,11 +65,11 @@ In `train_pagsr.py`, update the training and validation paths to point to the `t
 
 ## Training
 
-Run the following command from the repository root in PowerShell. Replace `path/to/bucong-data` with your dataset root.
+Run the following command from the repository root in PowerShell. Replace `path/to/your/dataset` with your dataset root.
 
 ```powershell
 python .\train_pagsr.py `
-  --data_root "path/to/bucong-data" `
+  --data_root "path/to/your/dataset" `
   --save_path "results/pagsr_prpf_x4" `
   --scale 4 `
   --n_resblocks 32 `
@@ -95,7 +95,7 @@ Evaluate the trained model on the `test/` split using the `best.pth` checkpoint 
 ```powershell
 python .\test_pagsr.py `
   --model_path "results/pagsr_prpf_x4/best.pth" `
-  --data_root "path/to/bucong-data" `
+  --data_root "path/to/your/dataset" `
   --split test `
   --batch_size 8 `
   --num_workers 0 `
