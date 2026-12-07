@@ -38,20 +38,16 @@ Download the datasets and trained model checkpoints from [Figshare](https://doi.
 Organize the dataset as follows:
 
 ```text
-path/to/bucong-data/
+path/to/your/dataset/
 ├── train/
-│   ├── hr/          # High-resolution reference DEMs
-│   ├── lr/          # Low-resolution input DEMs
-│   └── residual/    # Elevation residual priors
+│   ├── hr/        # High-resolution reference DEMs
+│   ├── lr/        # Low-resolution input DEMs
+│   └── residual/  # Elevation residual priors
 ├── val/
 │   ├── hr/
 │   ├── lr/
 │   └── residual/
-├── test/
-│   ├── hr/
-│   ├── lr/
-│   └── residual/
-└── anomaly/
+└── test/
     ├── hr/
     ├── lr/
     └── residual/
