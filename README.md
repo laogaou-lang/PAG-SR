@@ -2,14 +2,105 @@
 
 PyTorch implementation of **PAG-SR**, a prior-aware guided super-resolution method for digital elevation models (DEMs). PAG-SR progressively fuses a spatially continuous elevation residual prior derived from SRTM DEM and ICESat-2/ATL08 elevations with EDSR backbone features to reconstruct high-resolution terrain and fill gaps in the HMA 8-m DEM across the Qilian Mountains.
 
-##  Repository Structure
+```
+## Repository Structure
 
 ```text
 PAG-SR/
-├── pag_sr.py           # EDSR backbone and four-stage residual prior fusion
-├── generate_prior.py   # XGBoost-based elevation residual prior generation
-├── train.py            # Model training and validation
-├── test.py             # DEM reconstruction and accuracy evaluation
-└── README.md           # Installation, data preparation, and usage
+├── PAGSR_PRPF_model.py  # PAG-SR architecture and progressive residual prior fusion
+├── train_pagsr.py       # PAG-SR model training
+├── test_pagsr.py        # PAG-SR model testing
+└── README.md            # Project overview
 ```
 
+## Environment
+
+| Component | Version or model |
+| --- | --- |
+| Operating system | Windows |
+| GPU | NVIDIA GeForce RTX 5060 |
+| Python | 3.10.19 |
+| PyTorch | 2.11.0.dev20260105+cu128 |
+| CUDA (PyTorch build) | 12.8 |
+
+## Recommended Minimal Installation
+
+```bash
+conda create -n pagsr python=3.10
+conda activate pagsr
+python -m pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install numpy rasterio scikit-image matplotlib tqdm
+```
+
+## Data Preparation
+
+Organize the dataset as follows:
+
+```text
+path/to/bucong-data/
+├── train/
+│   ├── hr/          # High-resolution reference DEMs
+│   ├── lr/          # Low-resolution input DEMs
+│   └── residual/    # Elevation residual priors
+├── val/
+│   ├── hr/
+│   ├── lr/
+│   └── residual/
+├── test/
+│   ├── hr/
+│   ├── lr/
+│   └── residual/
+└── anomaly/
+    ├── hr/
+    ├── lr/
+    └── residual/
+```
+
+For each sample, the low-resolution DEM, high-resolution reference DEM, and elevation residual prior should cover the same geographic area.
+
+## Data Configuration
+
+In `train_pagsr.py`, update the training and validation paths to point to the `train/` and `val/` folders, respectively. In `test_pagsr.py`, update the test paths to point to the `test/` folder. Use the corresponding `hr/`, `lr/`, and `residual/` subfolders for each split.
+
+
+## Training
+
+Run the following command from the repository root in PowerShell. Replace `path/to/bucong-data` with your dataset root.
+
+```powershell
+python .\train_pagsr.py `
+  --data_root "path/to/bucong-data" `
+  --save_path "results/pagsr_prpf_x4" `
+  --scale 4 `
+  --n_resblocks 32 `
+  --n_feats 64 `
+  --batch_size 8 `
+  --epoch_max 200 `
+  --lr 1e-4 `
+  --lr_decay_step 60 120 180 `
+  --lr_decay_gamma 0.6 `
+  --residual_l1_loss_weight 1.0 `
+  --residual_loss_domain norm `
+  --norm_mode_lrhr global_minmax `
+  --norm_mode_residual global_symmetric `
+  --residual_percentile 99.5 `
+  --num_workers 0 `
+  --device cuda
+```
+
+## Evaluation
+
+Evaluate the trained model on the `test/` split using the `best.pth` checkpoint from training.
+
+```powershell
+python .\test_pagsr.py `
+  --model_path "results/pagsr_prpf_x4/best.pth" `
+  --data_root "path/to/bucong-data" `
+  --split test `
+  --batch_size 8 `
+  --num_workers 0 `
+  --device cuda `
+  --pixel_size_x 8 `
+  --pixel_size_y 8 `
+  --z_factor 1.0
+```
