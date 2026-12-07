@@ -34,6 +34,7 @@ python -m pip install numpy rasterio scikit-image matplotlib tqdm
 
 ## Data Preparation
 
+Download the datasets and trained model checkpoints from [Figshare](https://doi.org/10.6084/m9.figshare.35238718). Extract the dataset archive for the desired upscaling factor (3× or 4×) and set `--data_root` to the folder containing `train/`, `val/`, and `test/`.
 Organize the dataset as follows:
 
 ```text
