@@ -78,9 +78,8 @@ python .\train_pagsr.py `
   --lr_decay_gamma 0.6 `
   --residual_l1_loss_weight 1.0 `
   --residual_loss_domain norm `
-  --norm_mode_lrhr global_minmax `
-  --norm_mode_residual global_symmetric `
-  --residual_percentile 99.5 `
+  --norm_mode_lrhr hr_minmax `
+  --norm_mode_residual minmax `
   --num_workers 0 `
   --device cuda
 ```
