@@ -61,7 +61,7 @@ For each sample, the low-resolution DEM, high-resolution reference DEM, and elev
 
 ## Data Configuration
 
-In `train_pagsr.py`, update the training and validation paths to point to the `train/` and `val/` folders, respectively. In `test_pagsr.py`, update the test paths to point to the `test/` folder. Use the corresponding `hr/`, `lr/`, and `residual/` subfolders for each split.
+For each experiment, set --data_root to the extracted dataset root containing train/, val/, and test/. Each split should contain the corresponding hr/, lr/, and residual/ subfolders.
 
 
 ## Training
