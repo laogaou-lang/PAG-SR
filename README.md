@@ -96,7 +96,7 @@ Run the commands from the repository root in PowerShell. For each experiment, re
 
 ```powershell
 python .\test_pagsr.py `
-  --model_path "best_x3.pth" `
+  --model_path "path/to/your/best_x3.pth" `
   --data_root "path/to/your/dataset" `
   --split test `
   --batch_size 8 `
@@ -111,7 +111,7 @@ python .\test_pagsr.py `
 
 ```powershell
 python .\test_pagsr.py `
-  --model_path "best_x4.pth" `
+  --model_path "path/to/your/best_x4.pth" `
   --data_root "path/to/your/dataset" `
   --split test `
   --batch_size 8 `
