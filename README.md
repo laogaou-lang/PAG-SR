@@ -15,13 +15,17 @@ PAG-SR/
 
 ## Environment
 
-| Component | Version or model |
+| Component | Version |
 | --- | --- |
 | Operating system | Windows |
-| GPU | NVIDIA GeForce RTX 5060 |
 | Python | 3.10.19 |
 | PyTorch | 2.11.0.dev20260105+cu128 |
+| TorchVision | 0.25.0.dev20260105+cu128 |
 | CUDA (PyTorch build) | 12.8 |
+| NumPy | 1.23.1 |
+| scikit-image | 0.19.3 |
+| Matplotlib | 3.5.2 |
+| tqdm | 4.65.2 |
 
 ## Recommended Minimal Installation
 
