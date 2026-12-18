@@ -90,7 +90,7 @@ python .\train_pagsr.py `
 
 ## Evaluation
 
-Run the commands from the repository root in PowerShell. For each experiment, replace `path/to/your/dataset` with the corresponding dataset root.
+Run the commands from the repository root in PowerShell. For each experiment, replace path/to/your/dataset with the corresponding dataset root and path/to/your/best_x3.pth or path/to/your/best_x4.pth with the path to the corresponding downloaded model checkpoint.
 
 ### 3× Same-Source Reconstruction (90 m to 30 m)
 
